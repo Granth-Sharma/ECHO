@@ -1,0 +1,1 @@
+import services.GeocodingService; import models.Location; public class TestGeo { public static void main(String[] args) { GeocodingService geo = new GeocodingService(); Location loc = geo.geocode("India Gate"); if(loc != null) System.out.println("Success! Lat: " + loc.getLat() + " Lng: " + loc.getLng()); else System.out.println("Failed to Geocode - returned null."); } }

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.web.WebView?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.DashboardController"
+      fx:id="root"
+      prefWidth="1280" prefHeight="800" styleClass="app-root">
+
+    <!-- NAVBAR -->
+    <HBox alignment="CENTER_LEFT" styleClass="nav-bar">
+        <!-- Left group -->
+        <Label text="ECHO" styleClass="echo-wordmark"/>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <!-- Center group -->
+        <HBox alignment="CENTER" spacing="24">
+            <Label text="Dashboard" styleClass="nav-link, nav-link-active" onMouseClicked="#navDashboard"/>
+            <Label text="Report Incident" styleClass="nav-link" onMouseClicked="#navReport"/>
+            <Label text="Route Finder" styleClass="nav-link" onMouseClicked="#navRouteFinder"/>
+            <Label text="My Reports" styleClass="nav-link" onMouseClicked="#navMyReports"/>
+        </HBox>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <!-- Right group -->
+        <HBox alignment="CENTER" spacing="16">
+            <Button fx:id="themeToggleBtn" text="🌙" onAction="#navThemeToggle"
+                    style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand;"/>
+            <Circle radius="20" fill="#e4e2e2" stroke="#e4e2e2" strokeWidth="1"/>
+            <MenuButton fx:id="userMenuBtn" style="-fx-background-color: transparent; -fx-text-fill: #323233; -fx-font-size: 14px; -fx-font-weight: 600;">
+                <items>
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                </items>
+            </MenuButton>
+        </HBox>
+    </HBox>
+
+    <!-- PAGE BODY -->
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+        <VBox alignment="TOP_CENTER" style="-fx-padding: 32;" spacing="48">
+            <!-- Constrain width to 1440 -->
+            <VBox maxWidth="1440" spacing="48">
+                
+                <!-- TOP SECTION: Two-column grid (HBox) -->
+                <HBox spacing="32">
+                    
+                    <!-- LEFT COLUMN 60% Map -->
+                    <StackPane HBox.hgrow="ALWAYS" prefHeight="500" styleClass="card" style="-fx-background-color: #e4e2e2; -fx-overflow: hidden;">
+                        <WebView fx:id="dashboardMap" prefHeight="500" />
+                        
+                        <!-- OVERLAY STATS CARD -->
+                        <VBox maxWidth="320" maxHeight="180" StackPane.alignment="BOTTOM_LEFT" spacing="16"
+                              style="-fx-background-color: rgba(246,243,242,0.85); -fx-border-color: rgba(178,178,177,0.20); -fx-border-radius: 16px; -fx-background-radius: 16px; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 32, 0, 0, 8);"
+                              translateX="32" translateY="-32">
+            
+                            <Label text="LIVE STATUS" styleClass="micro-label"/>
+                            
+                            <HBox spacing="16">
+                                <VBox HBox.hgrow="ALWAYS">
+                                    <Label fx:id="liveActiveIncidents" text="-" style="-fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: #323233;"/>
+                                    <Label text="Active Incidents" style="-fx-font-size: 12px; -fx-text-fill: #5f5f5f;"/>
+                                </VBox>
+                                <Separator orientation="VERTICAL"/>
+                                <VBox HBox.hgrow="ALWAYS">
+                                    <Label fx:id="liveRoutesCalculated" text="-" style="-fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: #323233;"/>
+                                    <Label text="Routes Calculated" style="-fx-font-size: 12px; -fx-text-fill: #5f5f5f;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <Region prefHeight="8"/>
+                            <Button text="Report an Incident" styleClass="btn-teal-gradient" maxWidth="Infinity" onAction="#navReport"/>
+                        </VBox>
+                    </StackPane>
+
+                    <!-- RIGHT COLUMN 40% Stat Cards -->
+                    <VBox prefWidth="480" spacing="24">
+                        
+                        <!-- STAT CARD 1 -->
+                        <VBox styleClass="card" spacing="16" style="-fx-padding: 32; -fx-border-color: rgba(178,178,177,0.10); -fx-border-width: 4 1 1 1; -fx-border-color: #006876 transparent transparent transparent;">
+                            <HBox alignment="CENTER_LEFT" spacing="16">
+                                <StackPane style="-fx-background-color: #a1efff; -fx-background-radius: 12px; -fx-pref-width: 44; -fx-pref-height: 44;">
+                                    <Label text="⚠️" style="-fx-font-size: 20px; -fx-text-fill: #006876;"/>
+                                </StackPane>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="+3 vs last hr" style="-fx-background-color: rgba(159,64,61,0.1); -fx-text-fill: #9f403d; -fx-font-size: 10px; -fx-font-weight: 700; -fx-padding: 4 8; -fx-background-radius: 16px;"/>
+                            </HBox>
+                            <VBox spacing="4">
+                                <Label text="Active Incidents" style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+                                <Label fx:id="statActiveIncidents" text="-" style="-fx-font-size: 56px; -fx-font-weight: 700; -fx-letter-spacing: -0.03em; -fx-text-fill: #323233;"/>
+                            </VBox>
+                            <HBox spacing="4">
+                                <Region HBox.hgrow="ALWAYS" style="-fx-background-color: #9f403d; -fx-pref-height: 4px; -fx-background-radius: 9999px;"/>
+                                <Region HBox.hgrow="ALWAYS" style="-fx-background-color: rgba(253,192,3,0.5); -fx-pref-height: 4px; -fx-background-radius: 9999px;"/>
+                                <Region HBox.hgrow="ALWAYS" style="-fx-background-color: #f0eded; -fx-pref-height: 4px; -fx-background-radius: 9999px;"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- STAT CARD 2 -->
+                        <VBox styleClass="card" spacing="16" style="-fx-padding: 32; -fx-border-color: rgba(178,178,177,0.10); -fx-border-width: 4 1 1 1; -fx-border-color: #006876 transparent transparent transparent;">
+                            <HBox alignment="CENTER_LEFT" spacing="16">
+                                <StackPane style="-fx-background-color: #a1efff; -fx-background-radius: 12px; -fx-pref-width: 44; -fx-pref-height: 44;">
+                                    <Label text="📍" style="-fx-font-size: 20px; -fx-text-fill: #006876;"/>
+                                </StackPane>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="REAL-TIME OPT." style="-fx-background-color: rgba(0,104,118,0.1); -fx-text-fill: #006876; -fx-font-size: 10px; -fx-font-weight: 700; -fx-padding: 4 8; -fx-background-radius: 16px;"/>
+                            </HBox>
+                            <VBox spacing="4">
+                                <Label text="Routes Calculated" style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+                                <HBox alignment="BOTTOM_LEFT" spacing="12">
+                                    <Label fx:id="statRoutesCalculated" text="-" style="-fx-font-size: 56px; -fx-font-weight: 700; -fx-letter-spacing: -0.03em; -fx-text-fill: #323233;"/>
+                                </HBox>
+                                <Label text="Active humanitarian corridors monitored" style="-fx-font-size: 12px; -fx-text-fill: #5f5f5f;"/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- STAT CARD 3 -->
+                        <VBox styleClass="card" spacing="16" style="-fx-padding: 32; -fx-border-color: rgba(178,178,177,0.10); -fx-border-width: 4 1 1 1; -fx-border-color: #006876 transparent transparent transparent;">
+                            <HBox alignment="CENTER_LEFT" spacing="16">
+                                <StackPane style="-fx-background-color: #a1efff; -fx-background-radius: 12px; -fx-pref-width: 44; -fx-pref-height: 44;">
+                                    <Label text="🛡" style="-fx-font-size: 20px; -fx-text-fill: #006876;"/>
+                                </StackPane>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="SAFE ZONES" style="-fx-background-color: rgba(253,192,3,0.2); -fx-text-fill: #553e00; -fx-font-size: 10px; -fx-font-weight: 700; -fx-padding: 4 8; -fx-background-radius: 16px;"/>
+                            </HBox>
+                            <VBox spacing="4">
+                                <Label text="Zones Cleared" style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+                                <Label text="122" style="-fx-font-size: 56px; -fx-font-weight: 700; -fx-letter-spacing: -0.03em; -fx-text-fill: #323233;"/>
+                            </VBox>
+                            <StackPane alignment="CENTER_LEFT" style="-fx-background-color: #f0eded; -fx-background-radius: 9999px; -fx-pref-height: 6px;">
+                                <Region style="-fx-background-color: #006876; -fx-background-radius: 9999px; -fx-pref-width: 300;"/>
+                            </StackPane>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- BOTTOM SECTION: Recent Incidents -->
+                <VBox spacing="24">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox>
+                            <Label text="Recent Incidents" styleClass="page-title"/>
+                            <Label text="Mission-critical updates from the last 24 hours" style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="View Archive →" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #006876; -fx-cursor: hand;" underline="true"/>
+                    </HBox>
+
+                    <!-- Dynamically populated grid -->
+                    <HBox fx:id="recentIncidentsBox" spacing="24">
+                        <!-- Filled via controller -->
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

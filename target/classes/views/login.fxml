@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.LoginController"
+      prefWidth="1280" prefHeight="800" style="-fx-background-color: #fcf9f8;">
+
+    <!-- LEFT PANEL (45%) -->
+    <VBox prefWidth="576" HBox.hgrow="NEVER" style="-fx-background-color: #ffffff; -fx-padding: 48 64;">
+        
+        <!-- TOP HEADER -->
+        <VBox spacing="4">
+            <Label text="ECHO" style="-fx-font-family: 'Inter'; -fx-font-size: 24px; -fx-font-weight: 900; -fx-text-fill: #1A1A1A; -fx-letter-spacing: 0.2em;"/>
+            <Label text="EMERGENCY COORDINATION &amp; HUMANITARIAN OPERATIONS"
+                   style="-fx-font-family: 'Inter'; -fx-font-size: 10px; -fx-font-weight: 500; -fx-text-fill: #5f5f5f; -fx-letter-spacing: 0.15em; -fx-opacity: 0.7;"/>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- CENTER FORM -->
+        <VBox maxWidth="400" spacing="0" style="-fx-alignment: center-left;">
+            
+            <VBox spacing="12" style="-fx-padding: 0 0 40 0;">
+                <Label text="Welcome back" style="-fx-font-family: 'Inter'; -fx-font-size: 36px; -fx-font-weight: 700; -fx-text-fill: #1A1A1A;"/>
+                <Label text="Sign in to access your emergency dashboard" style="-fx-font-family: 'Inter'; -fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+            </VBox>
+
+            <VBox spacing="24">
+                <!-- EMAIL -->
+                <VBox spacing="8">
+                    <Label text="EMAIL ADDRESS" style="-fx-font-family: 'Inter'; -fx-font-size: 11px; -fx-font-weight: 700; -fx-text-fill: #5f5f5f; -fx-letter-spacing: 0.05em;"/>
+                    <TextField fx:id="emailField" promptText="name@agency.org" style="-fx-background-color: #f6f3f2; -fx-border-color: transparent; -fx-background-radius: 8px; -fx-pref-height: 56px; -fx-padding: 0 24; -fx-font-family: 'Inter'; -fx-font-size: 14px;"/>
+                    <Label fx:id="emailError" visible="false" managed="false" style="-fx-text-fill: #9f403d; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <!-- PASSWORD -->
+                <VBox spacing="8">
+                    <Label text="SECURE KEY" style="-fx-font-family: 'Inter'; -fx-font-size: 11px; -fx-font-weight: 700; -fx-text-fill: #5f5f5f; -fx-letter-spacing: 0.05em;"/>
+                    <StackPane alignment="CENTER_RIGHT">
+                        <PasswordField fx:id="passwordField" promptText="••••••••" style="-fx-background-color: #f6f3f2; -fx-border-color: transparent; -fx-background-radius: 8px; -fx-pref-height: 56px; -fx-padding: 0 24; -fx-font-family: 'Inter'; -fx-font-size: 14px;" StackPane.alignment="CENTER"/>
+                        <TextField fx:id="passwordTextField" promptText="••••••••" visible="false" style="-fx-background-color: #f6f3f2; -fx-border-color: transparent; -fx-background-radius: 8px; -fx-pref-height: 56px; -fx-padding: 0 24; -fx-font-family: 'Inter'; -fx-font-size: 14px;" StackPane.alignment="CENTER"/>
+                        <Button fx:id="togglePasswordBtn" text="👁" onAction="#togglePasswordVisibility" style="-fx-background-color: transparent; -fx-text-fill: #7b7b7a; -fx-cursor: hand; -fx-font-size: 16px;"/>
+                    </StackPane>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Label text="FORGOT PASSWORD?" style="-fx-font-family: 'Inter'; -fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #5f5f5f; -fx-cursor: hand; -fx-letter-spacing: 0.05em;"/>
+                    </HBox>
+                    <Label fx:id="passwordError" visible="false" managed="false" style="-fx-text-fill: #9f403d; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <!-- SIGN IN BTN -->
+                <Button fx:id="signInBtn" text="Sign In" onAction="#handleSignIn" style="-fx-background-color: #1A1A1A; -fx-text-fill: #ffffff; -fx-font-family: 'Inter'; -fx-font-weight: 600; -fx-background-radius: 8px; -fx-pref-height: 56px; -fx-cursor: hand;" maxWidth="Infinity"/>
+
+                <!-- SIGN UP LINK -->
+                <HBox alignment="CENTER">
+                    <Label text="Don't have an account? " style="-fx-font-family: 'Inter'; -fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+                    <Label text="Sign Up" onMouseClicked="#handleSignUpLink" style="-fx-font-family: 'Inter'; -fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #00BCD4; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- BOTTOM FOOTER -->
+        <Label text="© 2024 ECHO HUMANITARIAN OPERATIONS CENTER" style="-fx-font-family: 'Inter'; -fx-font-size: 10px; -fx-text-fill: #7b7b7a; -fx-font-weight: 500; -fx-letter-spacing: 0.1em;"/>
+    </VBox>
+
+    <!-- RIGHT PANEL (55%) -->
+    <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color: linear-gradient(to bottom right, #0D0D0D 0%, #1A1A1A 100%); -fx-overflow: hidden;">
+        
+        <!-- BG MASK OVERLAY -->
+        <StackPane style="-fx-background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVtwV358K-6uKXxOFA-g471hX_n3MN1IXMYIF3lblzFtKGa_o8IYYtNt9SVxJGxrXAFRjASDkbZYdHyGuOms6cdPSMdbu8cSZJ-rA9_ti62pcWhARoyU-FdF5GZl6HvjrMgMxB5wLgR0bhiyMfeL0Lfvg3P0BMMzm2cj9DDQuL-w47Tg2doH0dXzN1KpKW8jCgcYoIrx7ttoq-Mia_f3MduSjYOWwCQHCqzQwza6BQEMLSAnd6ap7vQkzOGsVUtGHAOtc7ZMp01c4'); -fx-opacity: 0.03; -fx-blend-mode: overlay;"/>
+
+        <!-- RADIAL GLOW OVERLAY -->
+        <StackPane style="-fx-background-color: radial-gradient(center 70% 30%, radius 50%, #00BCD4 0%, transparent 70%); -fx-opacity: 0.2;"/>
+
+        <!-- GLOBE IMAGE -->
+        <ImageView fitHeight="900" preserveRatio="true" translateX="60">
+            <image>
+                <Image url="https://lh3.googleusercontent.com/aida-public/AB6AXuD5-I6NMqSBL27lVTFs5ykb6iMaPhiqn7X9Mz-lJXigJ6iv3a_iqzfl1K0vmg_fYvyMZ2UHNYD_wNk7DqRqOTEnseqSNz8OFZohA2MRR6y4C77TD4MRZkgUhYsezFQT53V3BAc_HmJoyRJHPntOgwuxle-Xq-7r4sM_A3p2EbFbTeH1guiUpz6Lml_FpR3BvX9J0u2KWrfF5gL0jOJ8n7Mdqbiw6bx3IzO6NqMpiQdDrIPjAmHVkMngXnhxEUDY6-Uw1jBj0kFyefo"/>
+            </image>
+        </ImageView>
+
+        <!-- FLOATING STATUS BADGE -->
+        <HBox alignment="CENTER" spacing="16" maxHeight="45" maxWidth="350" StackPane.alignment="TOP_RIGHT" 
+              style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgba(255,255,255,0.10); -fx-border-radius: 16px; -fx-background-radius: 16px; -fx-padding: 16 24;"
+              translateX="-48" translateY="48">
+            <Circle radius="4" fill="#00BCD4"/>
+            <Label text="NETWORK STATUS: OPERATIONAL" style="-fx-font-family: 'Inter'; -fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #ffffff; -fx-letter-spacing: 0.2em;"/>
+        </HBox>
+
+        <!-- BOTTOM TAGLINE -->
+        <Label text="Navigate the crisis. Find the way out." 
+               style="-fx-font-family: 'Inter'; -fx-font-size: 20px; -fx-font-weight: 300; -fx-font-style: italic; -fx-text-fill: #666666; -fx-letter-spacing: -0.02em;"
+               StackPane.alignment="BOTTOM_LEFT" translateX="48" translateY="-48"/>
+
+    </StackPane>
+</HBox>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.EvacuationNavigatorController"
+      fx:id="root"
+      prefWidth="1350" prefHeight="800" styleClass="app-root">
+
+    <!-- NAVBAR -->
+    <HBox alignment="CENTER_LEFT" styleClass="nav-bar">
+        <Label text="ECHO" styleClass="echo-wordmark"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox alignment="CENTER" spacing="24">
+            <Label text="Dashboard" styleClass="nav-link" onMouseClicked="#navDashboard"/>
+            <Label text="Report Incident" styleClass="nav-link" onMouseClicked="#navReport"/>
+            <Label text="Route Finder" styleClass="nav-link, nav-link-active" onMouseClicked="#navRouteFinder"/>
+            <Label text="My Reports" styleClass="nav-link" onMouseClicked="#navMyReports"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox alignment="CENTER" spacing="16">
+            <Button fx:id="themeToggleBtn" text="🌙" onAction="#navThemeToggle"
+                    style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand;"/>
+            <Circle radius="20" fill="#e4e2e2" stroke="#e4e2e2" strokeWidth="1"/>
+            <MenuButton fx:id="userMenuBtn" style="-fx-background-color: transparent; -fx-text-fill: #323233; -fx-font-size: 14px; -fx-font-weight: 600;">
+                <items>
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                </items>
+            </MenuButton>
+        </HBox>
+    </HBox>
+
+    <HBox VBox.vgrow="ALWAYS" spacing="0">
+        
+        <!-- LEFT PANEL (70%) -->
+        <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color: #a0a6b5;">
+            <WebView fx:id="mapView"/>
+            
+            <ProgressIndicator fx:id="loadingIndicator" visible="false" maxWidth="60" maxHeight="60"/>
+            
+            <!-- OVERLAY -->
+            <HBox StackPane.alignment="BOTTOM_CENTER" maxWidth="800" maxHeight="80" spacing="24"
+                  style="-fx-background-color: rgba(14,14,14,0.95); -fx-border-color: rgba(255,255,255,0.15); -fx-border-radius: 16px; -fx-background-radius: 16px; -fx-padding: 16 32;"
+                  translateY="-32" alignment="CENTER_LEFT">
+                  
+                <VBox>
+                    <Label text="ORIGIN" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #b2b2b1; -fx-letter-spacing: 0.1em;"/>
+                    <Label fx:id="originLabelOverlay" text="-" style="-fx-font-size: 14px; -fx-text-fill: #ffffff;"/>
+                </VBox>
+                <Label text="→" style="-fx-text-fill: #00BCD4; -fx-font-size: 20px;"/>
+                <VBox>
+                    <Label text="DESTINATION" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #b2b2b1; -fx-letter-spacing: 0.1em;"/>
+                    <Label fx:id="destLabelOverlay" text="-" style="-fx-font-size: 14px; -fx-text-fill: #ffffff;"/>
+                </VBox>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                <Separator orientation="VERTICAL" style="-fx-background-color: #323233;"/>
+                
+                <VBox alignment="CENTER_RIGHT">
+                    <Label text="DISTANCE" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #b2b2b1; -fx-letter-spacing: 0.1em;"/>
+                    <Label fx:id="distLabelOverlay" text="0.0 km" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #ffffff;"/>
+                </VBox>
+
+                <Separator orientation="VERTICAL" style="-fx-background-color: #323233;"/>
+
+                <VBox alignment="CENTER_RIGHT">
+                    <Label text="EST. TIME" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #b2b2b1; -fx-letter-spacing: 0.1em;"/>
+                    <Label fx:id="timeLabelOverlay" text="0 min" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #00BCD4;"/>
+                </VBox>
+            </HBox>
+        </StackPane>
+
+        <!-- RIGHT PANEL (30%) -->
+        <VBox minWidth="450" maxWidth="450" spacing="0" style="-fx-background-color: #ffffff; -fx-border-color: transparent transparent transparent #e4e2e2; -fx-border-width: 0 0 0 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 16, 0, -4, 0);">
+            
+            <VBox spacing="16" style="-fx-padding: 32; -fx-background-color: #f6f3f2;">
+                <Label text="Route Parameters" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: #323233;"/>
+                
+                <VBox spacing="8">
+                    <Label text="ORIGIN" styleClass="section-label"/>
+                    <TextField fx:id="originField" promptText="Enter starting point..." styleClass="input-pill"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="DESTINATION" styleClass="section-label"/>
+                    <TextField fx:id="destinationField" promptText="Enter safe zone..." styleClass="input-pill"/>
+                </VBox>
+                
+                <Region prefHeight="8"/>
+                <Button fx:id="calcButton" text="CALCULATE SAFE ROUTE" styleClass="btn-primary-dark" maxWidth="Infinity" onAction="#handleCalculateRoute"/>
+            </VBox>
+
+            <VBox VBox.vgrow="ALWAYS" style="-fx-padding: 32;" spacing="16">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Verified Incidents in Region" style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #323233;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="LIVE" style="-fx-background-color: rgba(224,90,0,0.12); -fx-text-fill: #e05a00; -fx-font-size: 10px; -fx-font-weight: 700; -fx-padding: 2 8; -fx-background-radius: 9999px;"/>
+                </HBox>
+                <Label text="The system automatically routes around these active danger zones." wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #5f5f5f;"/>
+                
+                <ListView fx:id="incidentsListView" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;"/>
+            </VBox>
+            
+        </VBox>
+        
+    </HBox>
+</VBox>

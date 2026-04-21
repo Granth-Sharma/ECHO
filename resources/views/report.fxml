@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.ReportIncidentController"
+      fx:id="root"
+      prefWidth="1440" prefHeight="800" styleClass="app-root">
+
+    <!-- NAVBAR -->
+    <HBox alignment="CENTER_LEFT" styleClass="nav-bar">
+        <Label text="ECHO" styleClass="echo-wordmark"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox alignment="CENTER" spacing="24">
+            <Label text="Dashboard" styleClass="nav-link" onMouseClicked="#navDashboard"/>
+            <Label text="Report Incident" styleClass="nav-link, nav-link-active" onMouseClicked="#navReport"/>
+            <Label text="Route Finder" styleClass="nav-link" onMouseClicked="#navRouteFinder"/>
+            <Label text="My Reports" styleClass="nav-link" onMouseClicked="#navMyReports"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox alignment="CENTER" spacing="16">
+            <Button fx:id="themeToggleBtn" text="🌙" onAction="#navThemeToggle"
+                    style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand;"/>
+            <Circle radius="20" fill="#e4e2e2" stroke="#e4e2e2" strokeWidth="1"/>
+            <MenuButton fx:id="userMenuBtn" style="-fx-background-color: transparent; -fx-text-fill: #323233; -fx-font-size: 14px; -fx-font-weight: 600;">
+                <items>
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                </items>
+            </MenuButton>
+        </HBox>
+    </HBox>
+
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+        <VBox alignment="TOP_CENTER" style="-fx-padding: 32;" spacing="32">
+            <VBox maxWidth="1440" spacing="32">
+                <!-- PAGE HEADER -->
+                <VBox>
+                    <Label text="Report a Distress Event" styleClass="page-title"/>
+                    <Label text="Ensure all parameters are precisely defined for prioritized command-level response. Your report is transmitted via encrypted satellite link." 
+                           wrapText="true" maxWidth="672" style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f; -fx-padding: 8 0 0 0;"/>
+                </VBox>
+
+                <!-- MAIN CONTENT -->
+                <HBox spacing="32">
+                    <!-- LEFT CARD (form) -->
+                    <VBox HBox.hgrow="ALWAYS" styleClass="card" spacing="0" style="-fx-overflow: hidden; -fx-padding: 0;">
+                        <!-- Inner padded content -->
+                        <VBox spacing="32" style="-fx-padding: 40;">
+                            <!-- CARD HEADER ROW -->
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Event Parameters" style="-fx-font-size: 20px; -fx-font-weight: 600; -fx-text-fill: #323233;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="SYSTEM ACTIVE" style="-fx-background-color: rgba(0,104,118,0.12); -fx-text-fill: #006876; -fx-font-size: 11px; -fx-font-weight: 700; -fx-padding: 4 12px; -fx-background-radius: 9999px; -fx-letter-spacing: 0.1em;"/>
+                            </HBox>
+
+                            <VBox spacing="8">
+                                <Label text="INCIDENT TITLE" styleClass="section-label"/>
+                                <TextField fx:id="titleField" promptText="Enter a brief title for this incident..." styleClass="input-pill"/>
+                            </VBox>
+
+                            <!-- 2-COLUMN ROW -->
+                            <HBox spacing="32">
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="EVENT TYPE" styleClass="section-label"/>
+                                    <ComboBox fx:id="typeCombo" styleClass="combo-box" maxWidth="Infinity">
+                                        <items>
+                                            <FXCollections fx:factory="observableArrayList">
+                                                <String fx:value="Natural Disaster / Storm"/>
+                                                <String fx:value="Civilian Medical Emergency"/>
+                                                <String fx:value="Supply Chain Disruption"/>
+                                                <String fx:value="Infrastructural Failure"/>
+                                                <String fx:value="Security Threat / Breach"/>
+                                            </FXCollections>
+                                        </items>
+                                    </ComboBox>
+                                </VBox>
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="EVENT SCALE" styleClass="section-label"/>
+                                    <HBox style="-fx-background-color: #f6f3f2; -fx-background-radius: 9999px; -fx-padding: 4;" alignment="CENTER">
+                                        <ToggleButton fx:id="scaleLocal" text="LOCAL" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn"/>
+                                        <ToggleButton fx:id="scaleMod" text="MODERATE" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn" selected="true"/>
+                                        <ToggleButton fx:id="scaleLarge" text="LARGE" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn"/>
+                                        <ToggleButton fx:id="scaleCat" text="CATASTROPHIC" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn"/>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <!-- THREAT LEVEL -->
+                            <VBox spacing="8">
+                                <Label text="THREAT LEVEL" styleClass="section-label"/>
+                                <HBox style="-fx-background-color: #f6f3f2; -fx-background-radius: 9999px; -fx-padding: 4;" alignment="CENTER">
+                                    <ToggleButton fx:id="threatLow" text="LOW" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn-threat"/>
+                                    <ToggleButton fx:id="threatMod" text="MODERATE" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn-threat"/>
+                                    <ToggleButton fx:id="threatHigh" text="HIGH" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn-threat"/>
+                                    <ToggleButton fx:id="threatCrit" text="CRITICAL" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="segment-btn-threat" selected="true"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- INCIDENT DESCRIPTION -->
+                            <VBox spacing="8">
+                                <Label text="INCIDENT DESCRIPTION" styleClass="section-label"/>
+                                <TextArea fx:id="descriptionArea" wrapText="true" promptText="Detail the specific nature of the distress, including immediate resource needs and casualties..."
+                                          styleClass="text-area" prefRowCount="3" style="-fx-padding: 16 24; -fx-min-height: 112;"/>
+                            </VBox>
+
+                            <!-- 2-COLUMN ROW -->
+                            <HBox spacing="32">
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="ADDRESS / COORDINATES" styleClass="section-label"/>
+                                    <StackPane alignment="CENTER_RIGHT">
+                                        <TextField fx:id="addressField" styleClass="input-pill" StackPane.alignment="CENTER"/>
+                                        <Button fx:id="geocodeButton" text="LOCATE" styleClass="btn-ghost" 
+                                                style="-fx-font-size: 11px; -fx-padding: 6 16;" StackPane.alignment="CENTER_RIGHT" translateX="-8" onAction="#onGeocode"/>
+                                    </StackPane>
+                                </VBox>
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="REPORTER IDENTITY" styleClass="section-label"/>
+                                    <TextField fx:id="reporterField" styleClass="input-pill" disable="true"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- EMERGENCY CONTACT VERIFICATION -->
+                            <HBox spacing="32">
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="MOBILE NUMBER" styleClass="section-label"/>
+                                    <TextField fx:id="contactField" promptText="+1 (555) 094-2231" styleClass="input-pill"/>
+                                </VBox>
+                                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                                    <Label text="ADDITIONAL CONTACT INFO (OPTIONAL)" styleClass="section-label"/>
+                                    <TextField fx:id="additionalContactField" promptText="Radio freq, Sat-phone, Next of kin..." styleClass="input-pill"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        
+                        <!-- DARK BOTTOM BAR -->
+                        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #323233; -fx-padding: 24 40;">
+                            <Label text="🕒" style="-fx-text-fill: #b2b2b1; -fx-font-size: 24px; -fx-padding: 0 16 0 0;"/>
+                            <VBox>
+                                <Label text="SYSTEM TIMESTAMP" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #b2b2b1; -fx-letter-spacing: 0.2em;"/>
+                                <Label fx:id="timestampLabel" text="-" style="-fx-font-family: monospace; -fx-font-size: 14px; -fx-text-fill: #ffffff;"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="submitButton" text="SUBMIT REPORT" styleClass="btn-teal-gradient" 
+                                    style="-fx-padding: 16 40; -fx-letter-spacing: 0.1em; -fx-font-size: 14px;" onAction="#onSubmit"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- RIGHT SIDEBAR (420px fixed) -->
+                    <VBox prefWidth="420" spacing="24">
+                        <!-- MAP CARD -->
+                        <StackPane prefHeight="500" styleClass="card" style="-fx-overflow: hidden;">
+                            <WebView fx:id="miniMapView" prefHeight="500"/>
+                        </StackPane>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controllers.SignupController"
+           prefWidth="1280" prefHeight="800" style="-fx-background-color: #0e0e0e;">
+
+    <!-- BACKGROUND LAYERS -->
+    <!-- Dot Grid Layer -->
+    <Pane style="-fx-background-color: radial-gradient(focus-angle 0.0deg, focus-distance 0.0% , center 2px 2px, radius 1px, rgba(255,255,255,0.03) 100%, transparent 0%);" mouseTransparent="true"/>
+    
+    <!-- Ghost ECHO watermark -->
+    <Label text="ECHO" style="-fx-font-size: 250px; -fx-font-weight: 900; -fx-text-fill: rgba(255,255,255,0.02);" mouseTransparent="true" StackPane.alignment="CENTER"/>
+
+    <!-- BOTTOM-LEFT NETWORK INDICATOR -->
+    <HBox alignment="CENTER" spacing="8" maxHeight="32" maxWidth="140" StackPane.alignment="BOTTOM_LEFT" mouseTransparent="true"
+          style="-fx-background-color: rgba(0,0,0,0.40); -fx-border-color: rgba(255,255,255,0.10); -fx-border-radius: 9999px; -fx-background-radius: 9999px; -fx-padding: 8px 16px;"
+          translateX="32" translateY="-32">
+        <Circle radius="4" fill="#006876"/>
+        <Label text="NETWORK LIVE" style="-fx-font-size: 10px; -fx-font-weight: 500; -fx-text-fill: rgba(255,255,255,0.60);"/>
+    </HBox>
+
+    <!-- FROSTED CENTER CARD -->
+    <VBox maxWidth="480" maxHeight="-Infinity" styleClass="frosted-card" spacing="20">
+        <padding>
+            <Insets top="48" right="48" bottom="48" left="48"/>
+        </padding>
+
+        <!-- BRAND ANCHOR -->
+        <VBox alignment="CENTER" spacing="8">
+            <StackPane maxWidth="48" maxHeight="48" style="-fx-background-color: #006876; -fx-background-radius: 12px; -fx-padding: 12px;">
+                <Label text="🌿" style="-fx-font-size: 24px; -fx-text-fill: #e9fbff;"/>
+            </StackPane>
+            <Region prefHeight="8"/>
+            <Label text="Create your account" style="-fx-font-size: 24px; -fx-font-weight: 700; -fx-text-fill: #323233;"/>
+            <Label text="Join the network for clinical precision in humanitarian response." 
+                   style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;" textAlignment="CENTER" wrapText="true"/>
+        </VBox>
+
+        <Region prefHeight="20"/>
+
+        <VBox spacing="20">
+            <!-- FULL NAME -->
+            <VBox spacing="8">
+                <Label text="FULL NAME" styleClass="section-label"/>
+                <TextField fx:id="fullNameField" promptText="Johnathan Doe" styleClass="input-pill"/>
+                <Label fx:id="fullNameError" styleClass="error-label" visible="false" managed="false"/>
+            </VBox>
+
+            <!-- MOBILE -->
+            <VBox spacing="8">
+                <Label text="MOBILE" styleClass="section-label"/>
+                <TextField fx:id="mobileField" promptText="+91 (555) 000-0000" styleClass="input-pill"/>
+                <Label fx:id="mobileError" styleClass="error-label" visible="false" managed="false"/>
+            </VBox>
+
+            <!-- EMAIL -->
+            <VBox spacing="8">
+                <Label text="EMAIL" styleClass="section-label"/>
+                <TextField fx:id="emailField" promptText="name@echo-hq.org" styleClass="input-pill"/>
+                <Label fx:id="emailError" styleClass="error-label" visible="false" managed="false"/>
+            </VBox>
+
+            <!-- PASSWORD & CONFIRM -->
+            <HBox spacing="16">
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="PASSWORD" styleClass="section-label"/>
+                    <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="input-pill"/>
+                    <Label fx:id="passwordError" styleClass="error-label" visible="false" managed="false"/>
+                </VBox>
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="CONFIRM" styleClass="section-label"/>
+                    <PasswordField fx:id="confirmField" promptText="••••••••" styleClass="input-pill"/>
+                    <Label fx:id="confirmError" styleClass="error-label" visible="false" managed="false"/>
+                </VBox>
+            </HBox>
+
+            <!-- PASSWORD STRENGTH BAR -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" style="-fx-pref-height: 4px;">
+                    <Region style="-fx-background-color: #e4e2e2; -fx-background-radius: 9999px; -fx-pref-height: 4px;" maxWidth="Infinity"/>
+                    <Region fx:id="strengthBarFill" style="-fx-background-radius: 9999px; -fx-pref-height: 4px;" maxWidth="0"/>
+                </StackPane>
+                <Label fx:id="strengthLabel" text="" style="-fx-font-size: 11px; -fx-font-weight: 700;"/>
+            </HBox>
+
+            <Region prefHeight="12"/>
+
+            <Button fx:id="createAccountBtn" text="Create Account" styleClass="btn-primary-dark" maxWidth="Infinity" onAction="#handleCreateAccount"/>
+        </VBox>
+
+        <Region prefHeight="12"/>
+
+        <!-- FOOTER LINK -->
+        <HBox alignment="CENTER">
+            <Label text="Already have an account? " style="-fx-font-size: 14px; -fx-text-fill: #5f5f5f;"/>
+            <Label text="Sign In" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #00BCD4; -fx-cursor: hand;" onMouseClicked="#handleSignInLink"/>
+        </HBox>
+    </VBox>
+
+</StackPane>
